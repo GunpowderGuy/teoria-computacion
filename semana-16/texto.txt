@@ -1,0 +1,24 @@
+un problema np completo es : 
+
+-esta en np
+-cualquier problema en np se puede reducir en tiempo polinomial a dicho problema
+
+
+pero probar que un primer problema es np completo
+
+sipzer 305 : cook levin theorem
+
+
+
+Para un lenguaje np : LNP
+
+en tiempo polinomial, se puede convertir cualquier cadena , tal que si w pertenceze a LNP -> pertenece a sat ( sat da satisfacible) 
+
+Y  si w NO pertenceze a LNP -> NO pertenece a sat ( sat da NO satisfacible) 
+
+
+prueba
+
+una MT ND puede ramificarse en todas las posibiliades para las variables. luego aceptar si es verdadero. rechazar si no lo es
+
+
