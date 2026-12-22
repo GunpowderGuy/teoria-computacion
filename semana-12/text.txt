@@ -49,7 +49,7 @@ indecibilidad no
 
 ATM = { < M, W>  | M es una MT acepta W } 
 
-Diego nota : esto es reconocible. por que puedes ejecutar m sobre w . 
+Nota : esto es reconocible. por que puedes ejecutar m sobre w . 
 reconocible significa que la mt designada para el problema , siempre para y acepta para cadenas que pertencen al lenguaje 
 Si W pertenece al lenguaje representado por M, entonces ATM se detendra si ejecuta M sobre W, siempre que W pertencesza al lenguaje representado por M
 

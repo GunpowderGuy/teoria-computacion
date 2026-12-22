@@ -1,0 +1,76 @@
+"Demuestre que un lenguaje A pertenece a NP si y solo si es decidido por una MT no determinista de tiempo polinómico"
+
+tu asumes que el problema implicitamente esta pidiendo eso
+
+Y que una forma validad ( para criterio del profesor que hizo el examen ) es demostrar que cualquier L1 decidido por maquina no determinista que corre en tiempo polinomico . tiene un verificar determinisita que  tambien corre en tiempo polinomico
+
+
+Solución 3:
+
+Por definición, todo lenguaje en NP tiene un verificador determinista
+que corre en tiempo polinomial.
+
+{Agente: eso falta probar; lo haré a continuación.}
+
+Para completar la demostración, se probará la equivalencia:
+
+( L tiene un verificador determinista de tiempo polinomial ) { esto lo llamaremos A )
+<->
+( L es decidido por una MT no determinista de tiempo polinomial ) { esto lo llamaremos B )
+
+Una vez probada esa equivalencia, como todo lenguaje en NP tiene un
+verificador determinista polinomial, se concluye que todo lenguaje en NP
+es decidido por una MT no determinista de tiempo polinomial.
+
+Por lo tanto, A ∈ NP si y solo si A es decidido por una MT no determinista
+de tiempo polinomial.
+
+-
+Espera en realidad solo tenemos que probar ( creo que la prueba comienza desde aqui ) 
+
+
+<-
+( L tiene un verificador determinista de tiempo polinomial ) { esto lo llamaremos A )
+<-
+( L es decidido por una MT no determinista de tiempo polinomial ) { esto lo llamaremos B )
+
+
+ya que :
+A - > L es NP
+
+Si B aplica a L8 . Existe una mt ( llamaremos Ma ) que si su input es una cadena que pertenece a L8 , m8 aceptara. Y 
+si el input no pertenece a L8 , m8 rechazara. Tal que en cualquiera de los dos casos Ma llegara a respuesta
+de aceptar o rechazar, en tiempo polinomial ( se mide la rama no determinista mas grande ) 
+
+Para cualquier input y maquina no determinista . Una mt d, puede verificar si una rama especifica de la nd acepta con input dado. Es
+decir convertir convertir el nd decididor en una d verificador que toma certificado 
+
+MT_d toma como input
+
+-MT ND (llamaremos NDI)
+-Input para darle a NDI ( llamaremos I ) 
+-Rama de ejecucion de ejecucion de NDI (llamaremos R)
+
+--MT_d puede verificar si cada paso de la rama de ejecucion ( configuracion ) dada es posible bajo NDI y I.
+
+--Comenzar en estado inicial con I en cinta . Verificar que esta sea la configuracion inicial
+--Para cada configuracion subsequente. Revisar si 
+
+Paso 0 : Verificar que el input tenga forma <NDI, I, R> . Donde NDI es una maquina de turing. I es un input cualquiera. R es una rama de ejecucion.
+Si cualquier verificacion falla RECAHAZAR. Si todas las verifiaciones son exitosas, inicializar una variable n a 0.
+
+Paso 1: Simular NDI comenzando en estado inicial de este, con I en cinta .
+
+Paso 2: Si el estado actual del ND simulado no es la configuracion n de R. RECHAZAR.
+
+Paso 2.5: Si no existe configuracion n+1 de R, pasar al paso 4
+
+Paso 3:  Verificar que exista una *transicion en NDI , que puede resultar en la configuracion n+1 de R desde la 
+configuracion actual ( configuracion actual da el estado, cadena y posicion de cabezal ) 
+. La configuracion actual es la configuracion del ND simulado.
+*Si esta transicion no existe RECHAZAR 
+Volver al paso 2.5
+
+Paso 4: Si la configuracion n de R, es de aceptacion ACEPTAR. Si la configuracion n de R, es de rechazo RECHAZAR
+
+ 

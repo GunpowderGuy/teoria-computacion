@@ -1,0 +1,86 @@
+(a) Sea la M.T. T que decide E_AFD:
+T = "sobre la cadena ⟨A⟩, donde A es un AFD:
+1. Marcar el estado inicial de A.
+2. Repite hasta que no se marquen nuevos estados.
+3. Marca cualquier estado que tenga una transición que llegue a él desde un estado que ya esté marcado.
+4. Si no hay ningún estado de aceptación marcado, ACEPTA; de lo contrario, RECHAZA."
+
+(b) La M.T. I decide INFINITO_AFD.
+I = "sobre la cadena ⟨A⟩, donde A es un AFD:
+1. Sea k el número de estados del AFD A.
+2. Construir un AFD B que acepta todas las cadenas de longitud mayor o igual que k, es decir: L(B) = {w | |w| ≥ k y B acepta w}.
+3. Construir un AFD C tal que: L(C) = L(A) ∩ L(B).
+4. Prueba si L(C) = φ. ¿Cómo? Corre (ejecuta) el decididor T de la parte (a) sobre ⟨C⟩.
+   T = "sobre la cadena ⟨C⟩, C es un AFD."
+5. a) Si T acepta ⟨C⟩, (C ∈ E_AFD ⇒ L(C) = φ).
+   b) Si T rechaza ⟨C⟩, (C ∉ E_AFD ⇒ L(C) ≠ φ), entonces I ACEPTA.
+5.b) hace que L(C) ≠ φ sea un lenguaje infinito porque, como L(B) = {w | |w| ≥ k} y siempre puede generar nuevas cadenas usando el lema de bombeo, obteniendo infinitas cadenas que C acepta.
+
+Usamos el algoritmo de Euclides para calcular el gcd.
+E = "Sobre la cadena ⟨x, y⟩ donde x, y ∈ N:
+1. Repetir hasta que y = 0.
+2. Asignar x ← x mod y.
+3. Intercambiar x y y (x ↔ y).
+4. Salida x."
+
+Consideremos el Decididor R para RELPRIME.
+R = "Sobre la cadena ⟨x, y⟩ donde x, y ∈ N:
+1. Ejecuta la M.T. E sobre la cadena ⟨x, y⟩.
+2. Si la salida es 1, ACEPTA; caso contrario, RECHAZA."
+
+Claramente R depende de E, entonces analizamos E.
+Análisis de Complejidad de E
+- La línea 2 reduce el valor de x en la mitad. Luego de la etapa x < y (por la div. mod), luego de la etapa 3, x > y (intercambio).
+- Si x/2 > y ⇒ x mod y < y ≤ x/2 (x reduce en al menos la mitad).
+- Si x/2 < y ⇒ x mod y = x - y < x/2 (x también reduce en al menos la mitad).
+- Como (x ↔ y) se intercambia en la etapa 3, cada uno reduce en al menos la mitad en cada dos iteraciones del loop, entonces el número de veces que se ejecuta ② y ③ es menor que 2 log₂ x y 2 log₂ y; luego, como los logaritmos son proporcionales a la longitud ⇒ E ejecuta en O(log n). ✓
+∴ RELPRIME ∈ P.
+
+Sea A ∈ NP, sea V un verificador de tiempo polinómico de A. Suponga que V es una M.T. que corre (ejecuta) en tiempo n^K. Números una M.T. No determinística N: (Nota: V acepta ⟨w, c⟩, some c)
+N = "1. Sobre la cadena w de longitud n, no determinísticamente selecciona la cadena c de longitud a lo más n^K.
+2. Ejecuta el verificador V en la cadena ⟨w, c⟩, donde c es alguna cadena de longitud a lo más n^K.
+3. Si V acepta ⟨w, c⟩, ACEPTA; caso contrario, RECHAZA."
+N decide A, donde N es una M.T. Claramente N es de tiempo polinómico.
+
+Diseñamos un verificador V, asumiendo que A es decidido por una M.T.N. de tiempo polinómico.
+V = "Sobre la cadena ⟨w, c⟩ donde w y c son cadenas:
+1. Simular N sobre la cadena w. Cada símbolo c_i de c (c = c₁c₂...c_mK) representa una elección no determinística de N en la rama del árbol de computación de w, y esto es posible ya que |w| = n y |c| = n^K.
+2. Si la rama de computación de N llega a un estado de aceptación, ACEPTA; caso contrario, RECHAZA."
+¿V es un verificador = M.T. determinística de tiempo polinómico n^K?
+
+A ∈ NP-Hard si: ∀ B ∈ NP, B ≤_p A.
+Clase NP-completo: A ∈ NP-completo si:
+1) A ∈ NP
+2) ∀ B ∈ NP, B ≤_p A
+La diferencia es que A no necesariamente está en NP.
+[diagrama: NP-Hard / NP-completo / NP]
+
+1. SAT ∈ NP. GRATIS:
+Sea φ ∈ SAT.
+- El certificado es una asignación de valores de verdad de sus variables.
+- El verificador evalúa φ con dicha asignación.
+- La evaluación es en tiempo polinomial.
+
+2. ∀ A ∈ NP, A ≤_p SAT. Es decir: φ ∈ SAT.
+φ ∈ SAT, donde f(φ) = φ.
+
+M.T. N. Construir φ codificando el historial de computación de la M.T. N.
+Sea N una M.T.N. en tiempo polinomial:
+φ := φ_start ∩ φ_accept ∩ φ_cell ∩ φ_move.
+Cada componente garantiza φ computación de:
+① φ_start: garantiza que la primera fila representa la configuración inicial de N con entrada w.
+② φ_accept: garantiza que la máquina está en estado de aceptación en alguno de los pasos de computación.
+③ φ_cell: garantiza que cada celda contiene exactamente un símbolo válido del alfabeto de cinta.
+④ φ_move: garantiza que cada configuración es consecuencia legal de la configuración anterior, en base a la transición de N.
+
+Si A ∈ NP ⇒ ∃ N M.T.N. polinomial n^k.
+φ ∈ NP para w, |w| = n ⇒ Tableau n^k × n^k.
+Definimos: Q = estados de N, Γ = alfabeto cinta de N, C = Q ∪ Γ ∪ {#}.
+Para cada i, j y s ∈ C ⇒ x_ijs := 1 si [i, j] contiene s; 0, otro.
+- φ_cell := ⋀_{1 ≤ i,j ≤ n^k} [ (⋁_{s ∈ C} x_ijs) ∩ (⋀_{s ∈ C} (¬x_ijs ∨ ¬x_ijt)) ]
+- φ_start := x_11 ∧ ¬x_12 ∧ ¬x_13 ∧ ... ∧ ¬x_{1,n+2} ∧ ¬x_{1,n+3} ∧ ... ∧ ¬x_{1,n^k}
+- φ_accept := ⋁_{1 ≤ i,j ≤ n^k} x_ijs_acept
+Ventana 2x3 por los movimientos legales de N según Q y sus configuraciones.
+- φ_move := ⋀_{1 ≤ i,j ≤ n^k} φ_move(i,j) := ⋁_{1 ≤ l ≤ n} (⋀_{s ∈ C} x_ijs ∧ ¬x_ijt ∧ ¬x_{1,n+2} ∧ ¬x_{1,n+3} ∧ ... ∧ ¬x_{1,n^k})
+L_N = {ventanas locales legales según Q}
+φ_move := ⋀_{1 ≤ i,j ≤ n^k} φ_move(i,j)

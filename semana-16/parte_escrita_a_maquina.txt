@@ -1,0 +1,25 @@
+UNIVERSIDAD DE INGENIERÍA Y TECNOLOGÍA
+Departamento de Ciencia de la Computación
+Teoría de la Computación (CS2024)
+
+APELLIDOS Y NOMBRE:
+
+Instrucciones: Mostrar todo el PROCEDIMIENTO y ORDEN en las soluciones.
+No se permite el uso de celular ni apuntes. Esta prohibido copiar o consultar con otr@ estudiante.
+Tiempo: 90 minutos.
+
+EVALUACIÓN FINAL (V1)
+Ciclo: 2026-2
+Docente: Walter Quispe Vargas
+
+1. (5 Puntos)
+(a) (2 Pts) Demuestra que E_AFD = {⟨A⟩ | A es una AFD y L(A) = ∅} es decidible.
+(b) (3 Pts) Un conjunto es inifnito si su cardinal es igual que los naturales. Usa la Parte a, para demostrar que INFINITO_AFD = {⟨A⟩ | A es una AFD y L(A) es un lenguaje infinito} es decidible.
+
+2. (5 Puntos) Sea RELPRIME = {⟨x, y⟩ | x y y son relativamente primos}, el lenguaje prueba si dos números son relativamente primos. Demostrar que RELPRIME ∈ P, donde P = ⋃ₖ TIME(n^k), Usa notación Big-O para el análisis de complejidad temporal de maquinas de Turin que usas.
+
+(4 Puntos) Un lenguaje A pertenece a NP si y solo si es decidido por alguna Máquina de Turing No Determinista que opera en tiempo polinómico.
+
+(3 Puntos) BONUS: Define la clase NP-hard y menciona la diferencia con la clase NP-complete
+
+4. (5 Puntos) Demostrar SAT es NP-completo
